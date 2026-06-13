@@ -1,3 +1,4 @@
+cat > /mnt/user-data/outputs/index.html << 'EOF'
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -7,7 +8,7 @@
     <style>
         body {
             font-family: 'Arial', sans-serif;
-            background-color: #fdfaf6; /* हल्का क्रीम/ज्योतिष थीम रंग */
+            background-color: #fdfaf6;
             color: #333;
             margin: 0;
             padding: 0;
@@ -15,49 +16,48 @@
             flex-direction: column;
             min-height: 100vh;
         }
-
-        /* Header CSS */
         header {
-            background-color: #ff9933; /* भगवा/ऑरेंज रंग */
+            background-color: #ff9933;
             color: white;
             padding: 15px;
             display: flex;
             align-items: center;
             justify-content: center;
-            position: relative;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            box-sizing: border-box;
         }
-        .logo-placeholder {
-            width: 40px;
-            height: 40px;
-            background-color: white;
-            color: #ff9933;
+        .logo-wrap {
+            width: 45px;
+            height: 45px;
             border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 12px;
+            overflow: hidden;
             position: absolute;
             left: 15px;
+            border: 2px solid white;
+        }
+        .logo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
         header h1 {
             margin: 0;
             font-size: 22px;
             text-align: center;
         }
-
-        /* Main Content */
         main {
             flex: 1;
             padding: 20px;
             max-width: 500px;
-            margin: 0 auto;
+            margin: 80px auto 0 auto;
             width: 100%;
             box-sizing: border-box;
         }
-
-        /* Services Section */
         .services-section {
             background: white;
             padding: 20px;
@@ -66,14 +66,8 @@
             margin-bottom: 25px;
             text-align: center;
         }
-        .services-section h3 {
-            margin-top: 0;
-            color: #d35400;
-        }
-        .services-section h4 {
-            color: #2c3e50;
-            margin-bottom: 15px;
-        }
+        .services-section h3 { margin-top: 0; color: #d35400; }
+        .services-section h4 { color: #2c3e50; margin-bottom: 15px; }
         .services-list {
             list-style-type: none;
             padding: 0;
@@ -81,8 +75,6 @@
             font-size: 16px;
             line-height: 1.8;
         }
-
-        /* Login Box */
         .login-box {
             background: white;
             padding: 25px 20px;
@@ -100,7 +92,7 @@
             text-align: center;
         }
         .login-box button {
-            background-color: #28a745; /* हरा रंग */
+            background-color: #28a745;
             color: white;
             border: none;
             padding: 12px 30px;
@@ -111,9 +103,7 @@
             font-weight: bold;
             margin-bottom: 15px;
         }
-        .login-box button:hover {
-            background-color: #218838;
-        }
+        .login-box button:hover { background-color: #218838; }
         .login-box a {
             color: #0056b3;
             text-decoration: none;
@@ -121,8 +111,6 @@
             display: inline-block;
             margin-top: 10px;
         }
-
-        /* Footer CSS */
         footer {
             background-color: #333;
             color: white;
@@ -131,16 +119,12 @@
             font-size: 12px;
             line-height: 1.5;
         }
-
-        /* T&C Modal (Pop-up) CSS */
         .modal {
-            display: none; 
+            display: none;
             position: fixed;
             z-index: 1000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
             background-color: rgba(0,0,0,0.6);
         }
         .modal-content {
@@ -162,24 +146,19 @@
             font-weight: bold;
             cursor: pointer;
         }
-        .modal-content h2 {
-            margin-top: 0;
-            color: #d35400;
-            font-size: 20px;
-        }
+        .modal-content h2 { margin-top: 0; color: #d35400; font-size: 20px; }
     </style>
 </head>
 <body>
 
-    <!-- Header -->
     <header>
-        <div class="logo-placeholder">LOGO</div>
+        <div class="logo-wrap">
+            <img src="https://i.ibb.co/svHWkm87/WA-1781282947644.png" alt="MG Logo">
+        </div>
         <h1>MG AI ASTROLOGER</h1>
     </header>
 
-    <!-- Main Content -->
     <main>
-        <!-- Service Info -->
         <div class="services-section">
             <h3>नमस्ते! MG AI Astrologer में आपका स्वागत है। 🙏</h3>
             <h4>🌟 हमारी विशेष पेड (Paid) ज्योतिष सेवाएं 🌟</h4>
@@ -191,22 +170,19 @@
             </ul>
         </div>
 
-        <!-- Login Box -->
         <div class="login-box">
             <input type="tel" id="mobileNumber" placeholder="अपना मोबाइल नंबर डालें" maxlength="10">
-            <button onclick="alert('OTP भेजने का सिस्टम जल्द जुड़ेगा!')">Login या Chat</button>
+            <button onclick="handleLogin()">Login या Chat</button>
             <br>
             <a href="#" onclick="openModal()">⚠️ नियम एवं शर्तें (Terms & Conditions)</a>
         </div>
     </main>
 
-    <!-- Footer -->
     <footer>
         © 2026 MG AI ASTROLOGER. सर्वाधिकार सुरक्षित।<br>
         यह वेबसाइट और इसका लोगो MG AI ASTROLOGER की निजी संपत्ति है। बिना अनुमति के उपयोग दंडनीय अपराध है।
     </footer>
 
-    <!-- Terms and Conditions Modal (Pop-up) -->
     <div id="tncModal" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal()">&times;</span>
@@ -220,26 +196,28 @@
         </div>
     </div>
 
-    <!-- JavaScript for Pop-up -->
     <script>
-        // Modal Open
+        function handleLogin() {
+            const mobile = document.getElementById('mobileNumber').value.trim();
+            if (mobile.length !== 10 || isNaN(mobile)) {
+                alert('कृपया सही 10 अंकों का मोबाइल नंबर डालें।');
+                return;
+            }
+            localStorage.setItem('userMobile', mobile);
+            window.location.href = 'chat.html';
+        }
         function openModal() {
             document.getElementById("tncModal").style.display = "block";
         }
-
-        // Modal Close
         function closeModal() {
             document.getElementById("tncModal").style.display = "none";
         }
-
-        // Close modal if user clicks outside of it
         window.onclick = function(event) {
             var modal = document.getElementById("tncModal");
-            if (event.target == modal) {
-                modal.style.display = "none";
-            }
+            if (event.target == modal) modal.style.display = "none";
         }
     </script>
 
 </body>
 </html>
+EOF
