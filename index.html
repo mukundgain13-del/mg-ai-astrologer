@@ -1,1 +1,245 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MG AI Astrologer - Login</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #fdfaf6; /* हल्का क्रीम/ज्योतिष थीम रंग */
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
 
+        /* Header CSS */
+        header {
+            background-color: #ff9933; /* भगवा/ऑरेंज रंग */
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .logo-placeholder {
+            width: 40px;
+            height: 40px;
+            background-color: white;
+            color: #ff9933;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 12px;
+            position: absolute;
+            left: 15px;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 22px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            padding: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* Services Section */
+        .services-section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .services-section h3 {
+            margin-top: 0;
+            color: #d35400;
+        }
+        .services-section h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        .services-list {
+            list-style-type: none;
+            padding: 0;
+            text-align: left;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        /* Login Box */
+        .login-box {
+            background: white;
+            padding: 25px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        .login-box input[type="tel"] {
+            width: 90%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            text-align: center;
+        }
+        .login-box button {
+            background-color: #28a745; /* हरा रंग */
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 95%;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .login-box button:hover {
+            background-color: #218838;
+        }
+        .login-box a {
+            color: #0056b3;
+            text-decoration: none;
+            font-size: 14px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        /* Footer CSS */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        /* T&C Modal (Pop-up) CSS */
+        .modal {
+            display: none; 
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+        }
+        .modal-content {
+            background-color: #fff;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 85%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            line-height: 1.6;
+            position: relative;
+        }
+        .close-btn {
+            color: red;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .modal-content h2 {
+            margin-top: 0;
+            color: #d35400;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-placeholder">LOGO</div>
+        <h1>MG AI ASTROLOGER</h1>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Service Info -->
+        <div class="services-section">
+            <h3>नमस्ते! MG AI Astrologer में आपका स्वागत है। 🙏</h3>
+            <h4>🌟 हमारी विशेष पेड (Paid) ज्योतिष सेवाएं 🌟</h4>
+            <ul class="services-list">
+                <li>📜 विस्तृत कुंडली विश्लेषण</li>
+                <li>❤️ विवाह और प्रेम संबंध</li>
+                <li>💼 करियर और आर्थिक उन्नति</li>
+                <li>🏡 वास्तु दोष निवारण</li>
+            </ul>
+        </div>
+
+        <!-- Login Box -->
+        <div class="login-box">
+            <input type="tel" id="mobileNumber" placeholder="अपना मोबाइल नंबर डालें" maxlength="10">
+            <button onclick="alert('OTP भेजने का सिस्टम जल्द जुड़ेगा!')">Login या Chat</button>
+            <br>
+            <a href="#" onclick="openModal()">⚠️ नियम एवं शर्तें (Terms & Conditions)</a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        © 2026 MG AI ASTROLOGER. सर्वाधिकार सुरक्षित।<br>
+        यह वेबसाइट और इसका लोगो MG AI ASTROLOGER की निजी संपत्ति है। बिना अनुमति के उपयोग दंडनीय अपराध है।
+    </footer>
+
+    <!-- Terms and Conditions Modal (Pop-up) -->
+    <div id="tncModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2>नियम एवं शर्तें (Terms & Conditions)</h2>
+            <ol>
+                <li><strong>AI आधारित सेवा:</strong> MG AI Astrologer द्वारा दी गई सभी भविष्यवाणियां और सलाह उन्नत आर्टिफिशियल इंटेलिजेंस (AI) और ज्योतिषीय गणनाओं पर आधारित हैं। यह केवल आपके व्यक्तिगत मार्गदर्शन के लिए है, किसी भी घटना के सत्य होने की 100% गारंटी नहीं है।</li>
+                <li><strong>पेड (Paid) सर्विस और रिफंड पॉलिसी:</strong> यह एक सशुल्क (Paid) सेवा है। एक बार पेमेंट पूरा होने और AI द्वारा कुंडली विश्लेषण या चैट जनरेट होने के बाद कोई भी रिफंड (पैसे वापसी) नहीं किया जाएगा।</li>
+                <li><strong>निजी जिम्मेदारी:</strong> इस सर्विस द्वारा दिए गए करियर, विवाह, वित्तीय या स्वास्थ्य संबंधी सुझावों के आधार पर लिए गए किसी भी निजी फैसले के लिए उपयोगकर्ता (User) स्वयं जिम्मेदार होंगे। MG AI Astrologer किसी भी नुकसान के लिए उत्तरदायी नहीं होगा।</li>
+                <li><strong>गोपनीयता (Privacy):</strong> आपका मोबाइल नंबर, जन्म विवरण (Date of Birth/Time) और चैट का सारा डेटा पूरी तरह से सुरक्षित और गोपनीय रखा जाएगा। इसे किसी तीसरे व्यक्ति के साथ साझा नहीं किया जाएगा।</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- JavaScript for Pop-up -->
+    <script>
+        // Modal Open
+        function openModal() {
+            document.getElementById("tncModal").style.display = "block";
+        }
+
+        // Modal Close
+        function closeModal() {
+            document.getElementById("tncModal").style.display = "none";
+        }
+
+        // Close modal if user clicks outside of it
+        window.onclick = function(event) {
+            var modal = document.getElementById("tncModal");
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
